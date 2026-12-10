@@ -26,6 +26,8 @@ sed -i '1i cmake_minimum_required(VERSION 3.5)' CMakeLists.txt
 sed -i '/#include "svn_client.h"/a #include <apr_xlate.h>' src/svn.c
 
 %build
+# words.c and rcsfake.c both tentatively define wordDict, syntaxChars, and dictPath.
+export CFLAGS="%{optflags} -fcommon"
 %cmake 
 %make
 
