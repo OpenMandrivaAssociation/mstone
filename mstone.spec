@@ -1,4 +1,6 @@
-%define __noautoreq /bin/ksh
+# series_utils.ksh starts with /bin/ksh. aarch64 has no ksh, and the
+# current dependency generator ignores __noautoreq.
+%global __requires_exclude ^/bin/ksh$
 
 Name:		mstone
 Version:	4.9.4
