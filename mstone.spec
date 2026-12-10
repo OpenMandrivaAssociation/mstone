@@ -8,7 +8,8 @@ License:	GPL
 Group:		Networking/Other
 URL:		https://mstone.sourceforge.net/
 Source:     http://downloads.sourceforge.net/mstone/mstone+docs-%{version}.tar.gz
-BuildRequires: cmake
+BuildRequires:	cmake
+BuildRequires:	make
 
 %description
 Mstone is a multi-protocol stress and performance measurement tool. Mstone can
@@ -19,6 +20,10 @@ duration of the test.
 %prep
 %setup -q
 find . -type f -exec chmod a+r {} \;
+# CMake 4 errors when project() has no cmake_minimum_required.
+sed -i '1i cmake_minimum_required(VERSION 3.5)' CMakeLists.txt
+# svn_client.h no longer declares APR_LOCALE_CHARSET.
+sed -i '/#include "svn_client.h"/a #include <apr_xlate.h>' src/svn.c
 
 %build
 %cmake 
